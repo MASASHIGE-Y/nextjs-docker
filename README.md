@@ -2,6 +2,22 @@
 
 Next.js と PostgreSQL を Docker Compose で動かすサンプルアプリです。
 
+## Docker構成
+
+本アプリは Docker Compose を利用し、以下の2つのコンテナで構成されています。
+
+### nextjs
+
+- イメージ: `node:20-alpine`
+- Next.jsアプリケーションを実行するコンテナ
+- ポート3000で起動
+
+### db
+
+- イメージ: `postgres:16-alpine`
+- PostgreSQLデータベースを実行するコンテナ
+- Prismaから接続される
+
 ## 環境構築
 
 ### 1. リポジトリをクローン
@@ -41,7 +57,9 @@ docker-compose exec nextjs npx prisma db seed
 
 ブラウザで以下のURLへアクセスしてください。
 
+```text
 http://localhost:3000/api/users
+```
 
 以下のようなレスポンスが表示されれば成功です。
 
