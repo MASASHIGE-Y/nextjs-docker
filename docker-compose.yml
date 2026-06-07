@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: nextjs_docker
+
+  nextjs:
+    image: node:20-alpine
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/nextjs_docker
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    command: sh -c "npm install && npx prisma generate && npm run dev"
